@@ -1,0 +1,6 @@
+{
+  "name": "마음로그",
+  "description": "고등학생들이 학업, 진로, 대인관계 고민 등을 익명으로 기록하고 AI를 통해 감정을 돌아보는 심리 자가 점검 서비스",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

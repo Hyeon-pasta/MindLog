@@ -1,0 +1,68 @@
+/* 
+ * 마음로그 (MindLog) - Custom Core Stylesheet
+ * 
+ * 이 파일은 마음로그 단일 배포형 페이지에서 커스텀 애니메이션과 
+ * 가독성을 보완하기 위해 설계되었습니다.
+ */
+
+/* 둥글고 단단하며 편안함을 유도하는 자가 격려 테마 설정 */
+:root {
+  --color-warm-bg: #faf6f0;
+  --color-forest-dark: #32281a;
+  --color-cream-card: #ffffff;
+  --color-soft-sage: #6b8e23;
+  --color-peach: #e0a98c;
+}
+
+/* 감성적인 본문 및 제목 글꼴 배치 */
+.warm-heading {
+  font-family: 'Gowun Batang', Georgia, serif;
+}
+
+/* 부드럽고 가뿐한 위아래 떠다님 효과 */
+@keyframes float-gentle {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.float-effect {
+  animation: float-gentle 5s ease-in-out infinite;
+}
+
+/* 스트레스 게이지 차트 채우기 애니메이션 */
+@keyframes fill-bar {
+  from { width: 0%; }
+}
+
+.animate-fill-bar {
+  animation: fill-bar 1.2s cubic-bezier(0.1, 1, 0.1, 1) forwards;
+}
+
+/* 잔잔한 맥박 호흡 운동 이펙트 */
+@keyframes pulse-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.2);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+}
+
+.breathe-indicator {
+  animation: pulse-breathe 4s ease-in-out infinite;
+}
+
+/* 텍스트 영역 활성 시 부드러운 오렌지/녹색 포커스 */
+.diary-textbox:focus {
+  border-color: #059669;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+}

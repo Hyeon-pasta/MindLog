@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@300;400;500;700&family=Gowun+Batang:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Gowun Dodum", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Gowun Batang", Georgia, serif;
+  --color-natural-primary: #7FA998;
+  --color-natural-dark: #2D4F41;
+  --color-natural-border: #E9D5CA;
+  --color-natural-tag-bg: #F1F5F2;
+  --color-natural-tag-text: #5D8A75;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FAF9F6;
+  color: #4A4A4A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom soft background pattern matched to Natural Tones */
+.bg-warm-pattern {
+  background-color: #FAF9F6;
+  background-image: radial-gradient(#E9D5CA 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+

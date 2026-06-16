@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마음로그 (MindLog) - 청소년을 위한 따뜻한 감정 공간</title>
+  <!-- Tailwind CSS CDN (v4 compatible) -->
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@300;400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Gowun Dodum', 'Noto Sans KR', sans-serif;
+      background-color: #faf6f0;
+      color: #3e3327;
+    }
+    .font-serif {
+      font-family: 'Gowun Batang', Georgia, serif;
+    }
+    .bg-warm-pattern {
+      background-color: #faf6f0;
+      background-image: radial-gradient(#e6dcd0 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    @keyframes pulse-gentle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.02); }
+    }
+    .animate-pulse-gentle {
+      animation: pulse-gentle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-warm-pattern min-h-screen py-8 px-4 flex flex-col justify-between">
+
+  <!-- Main Container -->
+  <main class="max-w-2xl mx-auto w-full bg-white/70 backdrop-blur-md rounded-3xl border border-[#ece4da] shadow-lg p-6 md:p-8">
+    
+    <!-- Title Area -->
+    <header class="text-center mb-8">
+      <div class="inline-flex items-center justify-center space-x-2 bg-emerald-50 text-emerald-800 px-4 py-1.5 rounded-full text-sm font-medium border border-emerald-100 mb-3">
+        <span class="animate-bounce">🌱</span>
+        <span>청소년 감정 공감 도우미</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-[#2d251d] mb-2 font-serif">마음로그 <span class="text-emerald-700">MindLog</span></h1>
+      <p class="text-[#7c6a58] text-base md:text-lg">오늘의 감정을 기록하고 돌아보세요.</p>
+    </header>
+
+    <!-- Guide Notice Banner -->
+    <section class="bg-amber-50/50 border border-amber-200/60 rounded-2xl p-4 mb-6 flex items-start space-x-3">
+      <i data-lucide="info" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
+      <p class="text-sm text-amber-800 leading-relaxed">
+        이 프로그램은 전문적인 심리 진단이나 정식 상담을 대체하지 않으며, 자기 이해와 성장을 돕고 상담 접근성을 높이기 위한 익명의 보조 도구입니다.
+      </p>
+    </section>
+
+    <!-- Form Area -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <label for="diary-input" class="text-sm font-semibold text-[#5c4a37] flex items-center gap-1.5">
+          <i data-lucide="pen-tool" class="w-4 h-4 text-emerald-600"></i>
+          오늘 하루 마음 일기 쓰기
+        </label>
+        <span class="text-xs text-slate-400 font-mono" id="char-counter">0 / 1000자</span>
+      </div>
+      
+      <div class="relative">
+        <textarea 
+          id="diary-input" 
+          rows="6" 
+          maxlength="1000"
+          placeholder="오늘 있었던 일이나 최근에 마음에 얹힌 고민(학업 스트레스, 진로, 대외관계 등)을 자유롭고 솔직하게 적어보세요. 100% 철저히 익명으로 보호됩니다."
+          class="w-full text-base p-4 rounded-2xl bg-stone-50/50 border border-[#e4dcde] focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 focus:bg-white resize-none transition-all placeholder-[#a69685] leading-relaxed"
+        ></textarea>
+        
+        <!-- Privacy Badge -->
+        <div class="absolute bottom-3 right-3 flex items-center space-x-1 text-xs text-[#a09080] bg-[#f5efe6] px-2.5 py-1 rounded-lg">
+          <i data-lucide="square-user-round" class="w-3.5 h-3.5"></i>
+          <span>개인정보 입력 기능 불가 (자동 철저 보장)</span>
+        </div>
+      </div>
+
+      <!-- Counselor Tone Selector -->
+      <div class="grid grid-cols-3 gap-2.5 py-1">
+        <button type="button" class="tone-btn active flex flex-col items-center p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 transition-all font-medium text-xs cursor-pointer" data-tone="warm">
+          <span class="text-lg mb-0.5">🌲</span>
+          <span>숲속 선생님</span>
+        </button>
+        <button type="button" class="tone-btn flex flex-col items-center p-2.5 rounded-xl border border-[#ece4da] bg-white text-stone-600 transition-all font-medium text-xs hover:bg-[#faf6f0] cursor-pointer" data-tone="friend">
+          <span class="text-lg mb-0.5">🐾</span>
+          <span>토닥토닥 절친</span>
+        </button>
+        <button type="button" class="tone-btn flex flex-col items-center p-2.5 rounded-xl border border-[#ece4da] bg-white text-stone-600 transition-all font-medium text-xs hover:bg-[#faf6f0] cursor-pointer" data-tone="star">
+          <span class="text-lg mb-0.5">⭐</span>
+          <span>별빛 등대</span>
+        </button>
+      </div>
+
+      <!-- Submit Button -->
+      <button 
+        id="analyze-btn" 
+        class="w-full py-4 bg-emerald-700 hover:bg-emerald-800 text-white rounded-2xl font-semibold shadow-md active:scale-[0.98] transition-all duration-200 flex items-center justify-center space-x-2 text-base shadow-emerald-700/10 hover:shadow-emerald-700/25 cursor-pointer"
+      >
+        <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+        <span>AI 마음에 닿기 & 분석하기</span>
+      </button>
+    </section>
+
+    <!-- Loading Area (Default Hidden) -->
+    <section id="loading-area" class="hidden my-8 py-10 flex flex-col items-center text-center space-y-4">
+      <div class="relative flex items-center justify-center">
+        <div class="w-16 h-16 border-4 border-emerald-100 border-t-emerald-600 rounded-full animate-spin"></div>
+        <i data-lucide="leaf" class="w-6 h-6 text-emerald-600 absolute animate-pulse-gentle"></i>
+      </div>
+      <div>
+        <p class="font-medium text-[#4e3c29] text-base" id="loading-text">보내주신 마음에 공감하는 중입니다...</p>
+        <p class="text-xs text-[#a09080] mt-1.5">이 과정은 몇 초 정도 소요될 수 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- Result Area (Default Hidden) -->
+    <section id="result-area" class="hidden mt-8 pt-8 border-t border-[#ece4da] space-y-6">
+      <div class="flex items-center space-x-2 text-emerald-800">
+        <i data-lucide="activity" class="w-5 h-5"></i>
+        <h2 class="text-lg font-bold font-serif">마음이 보내온 메시지 분석 결과</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Sentiment Card -->
+        <article class="bg-[#fcfaf5] p-5 rounded-2xl border border-[#ece4da]/80 flex flex-col justify-between">
+          <div>
+            <span class="text-xs text-[#9d8365] font-semibold tracking-wider block mb-1">감정 분석 결과</span>
+            <h3 id="result-sentiment" class="text-base font-bold text-[#3d2e1f] font-serif leading-snug">수고 가득했던 무거운 하루의 끝</h3>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#f0eae0] flex items-center space-x-1.5 text-xs text-[#7c6a58]">
+            <i data-lucide="smile" class="w-4 h-4 text-peach-550"></i>
+            <span>현재 당신의 마음 결을 요약합니다.</span>
+          </div>
+        </article>
+
+        <!-- Topic Card -->
+        <article class="bg-[#fcfaf5] p-5 rounded-2xl border border-[#ece4da]/80 flex flex-col justify-between">
+          <div>
+            <span class="text-xs text-[#9d8365] font-semibold tracking-wider block mb-1">고민 유형</span>
+            <div class="mt-1">
+              <span id="result-concern" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-100">
+                🌱 학업/성적 고민
+              </span>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#f0eae0] flex items-center space-x-1.5 text-xs text-[#7c6a58]">
+            <i data-lucide="tag" class="w-4 h-4"></i>
+            <span>오늘 가장 깊게 담겨있는 이야기 소재</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Stress Level Card -->
+      <article class="bg-[#fcfaf5] p-5 rounded-2xl border border-[#ece4da]/80 space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="text-xs text-[#9d8365] font-semibold tracking-wider">마음 스트레스 수준</span>
+          <span id="result-stress" class="text-base font-bold text-[#b45309] font-mono">78%</span>
+        </div>
+        
+        <!-- Progress Bar Background -->
+        <div class="w-full bg-[#eee5db] h-3.5 rounded-full overflow-hidden p-0.5">
+          <div id="stress-bar" class="bg-gradient-to-r from-amber-500 to-amber-700 h-full rounded-full transition-all duration-1000" style="width: 78%"></div>
+        </div>
+        <p class="text-xs text-[#7c6a58] leading-relaxed" id="stress-advice-text">
+          주의가 필요해요. 어깨의 힘을 빼고 5분간 심호흡을 하며 자신만을 위한 온전한 휴식을 가질 때입니다.
+        </p>
+      </article>
+
+      <!-- AI Advice Message Card -->
+      <article class="bg-[#faf6f0]/60 p-6 rounded-2xl border border-stone-200/80 shadow-inner relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-3 opacity-10">
+          <i data-lucide="quote" class="w-20 h-20 text-emerald-900"></i>
+        </div>
+        <div class="flex items-center space-x-2 text-[#463a2c] mb-3">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 animate-pulse"></i>
+          <span class="text-sm font-bold font-serif" id="advice-title">AI 따뜻한 마음지기의 위로</span>
+        </div>
+        <div id="result-advice" class="text-sm md:text-base text-[#4d3d2c] leading-relaxed font-serif whitespace-pre-line">
+          오늘 있었던 시험 고민으로 많이 위축되셨나 보네요. 긴 시간 애쓰고 준비했을 텐데 마음에 흡족하지 않아 얼마나 자책했을지가 글에서 고스란히 묻어납니다. 지금의 성취도가 결코 당신의 평생 가치를 정하지 않아요. 열심히 버텨준 오늘만큼은 스스로를 아끼는 마음으로 따뜻하게 꼬옥 감싸주세요. 자격이 충분합니다.
+        </div>
+      </article>
+
+      <!-- Safety Net Message Card -->
+      <article class="bg-emerald-50/40 p-5 rounded-2xl border border-emerald-100/80 flex items-start space-x-3.5">
+        <div class="bg-emerald-100/60 p-2.5 rounded-xl text-emerald-800 shrink-0">
+          <i data-lucide="hand-helping" class="w-5 h-5"></i>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-bold text-emerald-900 uppercase tracking-wider">마음 건강 안전망 안내</h4>
+          <p id="result-counseling" class="text-xs md:text-sm text-emerald-850 leading-relaxed font-serif">
+            마음이 많이 외롭거나 깊은 힘듦이 지속될 때는 혼자 무겁게 끙끙 앓기보단, 학교의 전문적인 Wee클래스 공간의 문을 조심스럽게 두드려보세요. 또한 24시간 언제라도 마음을 털어놓을 수 있는 청소년모바일전화 1388이나 휴대폰 카카오톡 다들어줄개를 통해 무료로 안심 소통할 수 있어요.
+          </p>
+        </div>
+      </article>
+
+      <!-- Feedback Area -->
+      <div class="pt-4 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-xs text-stone-400">
+          * 마음로그는 분석 내용을 서버 환경에 일체 저장하지 않으며, 페이지가 닫히면 모든 로그가 파쇄됩니다.
+        </div>
+        <div class="flex space-x-2.5 w-full md:w-auto shrink-0 justify-end">
+          <button id="copy-btn" class="flex-1 md:flex-none py-2 px-3.5 bg-white border border-[#ece4da] rounded-xl hover:bg-[#faf6f0] text-stone-600 text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="clipboard" class="w-3.5 h-3.5"></i>
+            <span>결과 내용 복사</span>
+          </button>
+          <a 
+            href="https://docs.google.com/forms/d/e/1FAIpQLSc5CTIpGN7iY5vRRFNvh5Crhav8DJUZanuyTduWfN1Z9gOSnw/viewform?usp=header" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="flex-1 md:flex-none py-2 px-3.5 bg-[#4c5844] hover:bg-[#343e2e] text-white rounded-xl text-xs font-medium inline-flex items-center justify-center gap-1.5 shadow-sm shadow-[#4c5844]/20 cursor-pointer"
+          >
+            <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+            <span>만족도 조사 참여 🌱</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Navigation / Footer -->
+  <footer class="max-w-2xl mx-auto w-full text-center mt-6 text-xs text-[#a09080] space-y-1">
+    <p>© 2026 마음로그(MindLog) Project. All rights reserved.</p>
+    <p>본 사이트는 청소년들의 따뜻한 쉼터가 되길 바라는 마음으로 제작되었습니다.</p>
+  </footer>
+
+  <!-- Script Import -->
+  <script src="./script.js"></script>
+  <script>
+    // Initialize icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
